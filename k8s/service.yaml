@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: k8s-demo-api-service
+  labels:
+    app: k8s-demo-api
+spec:
+  selector:
+    app: k8s-demo-api
+  ports:
+  - protocol: TCP
+    port: 3000 # Service port
+    targetPort: 3000 # Container port
+  type: NodePort # change to LoadBalancer if running in cloud
